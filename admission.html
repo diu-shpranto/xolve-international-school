@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admission at Xolve International School — Kinder (ages 3-6), Elementary and Middle (ages 10-16) levels, and a demo admission form.">
+    <title>Admission — Xolve International School</title>
+    <link rel="icon" href="assets/logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html"><img src="assets/logo.png" alt="Xolve International School logo"></a>
+            </div>
+            <ul>
+                <li><a href="index.html" style="color: var(--orange);">Home</a></li>
+                <li><a href="about.html" style="color: var(--blue);">About</a></li>
+                <li><a href="facilities.html" style="color: var(--blue1);">Facilities</a></li>
+                <li><a href="admission.html" class="active" style="color: var(--blue2);">Admission</a></li>
+                <li><a href="stories.html" style="color: var(--blue);">Stories</a></li>
+            </ul>
+            <div>
+                <a href="contact.html" class="button">Contact</a>
+            </div>
+            <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+        </nav>
+        <hr>
+    </header>
+    <main>
+        <section class="page-hero container">
+            <h1>Admission</h1>
+            <p>We welcome children from age 3 to 16. Choose a level below, then send an admission request.</p>
+        </section>
+        <section class="page-body container">
+            <h2>Levels and ages</h2>
+            <ul class="bullets">
+                <li><strong>Kinder (3&#8211;6) Years</strong> — letters, numbers, basic math, creativity, social skills and outdoor play.</li>
+                <li><strong>Elementary School</strong> — reading, writing, math, science, social studies, creativity and physical fitness.</li>
+                <li><strong>Middle (10&#8211;16) Years</strong> — math, science, language arts, social studies, electives and personal development.</li>
+            </ul>
+            <h2>What you need</h2>
+            <ul class="bullets">
+                <li>The child's name and age, and the level you are applying for</li>
+                <li>A guardian's name, phone number and email address</li>
+            </ul>
+            <p class="demo-note">Demo form: this form is a front-end demo only. When you submit it, the request is saved in your own browser (localStorage) and shown back to you as a confirmation. No data is sent to any server, and no real admission is booked.</p>
+            <h2>Admission request</h2>
+            <form id="admission-form" novalidate>
+                <label for="child-name">Child's name</label>
+                <input id="child-name" name="child-name" type="text" required autocomplete="off">
+                <label for="child-level">Level</label>
+                <select id="child-level" name="child-level" required>
+                    <option value="">Choose a level</option>
+                    <option value="Kinder (3-6) Years">Kinder (3-6) Years</option>
+                    <option value="Elementary School">Elementary School</option>
+                    <option value="Middle (10-16) Years">Middle (10-16) Years</option>
+                </select>
+                <label for="child-age">Child's age</label>
+                <input id="child-age" name="child-age" type="number" min="3" max="16" required>
+                <label for="guardian-name">Guardian's name</label>
+                <input id="guardian-name" name="guardian-name" type="text" required autocomplete="off">
+                <label for="guardian-phone">Guardian's phone</label>
+                <input id="guardian-phone" name="guardian-phone" type="tel" required autocomplete="off">
+                <label for="guardian-email">Guardian's email</label>
+                <input id="guardian-email" name="guardian-email" type="email" required autocomplete="off">
+                <p class="form-error" id="admission-error" aria-live="polite"></p>
+                <button class="button" type="submit">Submit admission request</button>
+                <p class="form-success" id="admission-success" aria-live="polite"></p>
+            </form>
+            <p style="margin-top: 24px;">Questions? Visit the <a href="contact.html">Contact page</a> or read about the <a href="about.html">curriculum</a> and <a href="facilities.html">facilities</a>.</p>
+        </section>
+    </main>
+    <footer>
+        <div class="container flax">
+            <div class="div1">
+                <div class="flax">
+                    <img src="assets/logo-white.png" alt="Xolve International School logo">
+                </div>
+                <p class="disc">Address: 123 Main Street, Dhaka, Bangladesh<br>Telephone: +880-123-456-789<br>Email: info@xolveinternationalschool.com</p>
+                <p class="copyright">&copy; 2025 Xolve International School. All rights reserved.</p>
+            </div>
+            <div class="div2">
+                <h3>About School</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="facilities.html">Facilities</a></li>
+                    <li><a href="admission.html">Admission</a></li>
+                    <li><a href="stories.html">Stories</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="div3">
+                <h2>Keep In Touch</h2>
+                <div class="flax">
+                    <img src="assets/fb.png" alt="Facebook">
+                    <img src="assets/dribble.png" alt="Dribbble">
+                    <img src="assets/twitter.png" alt="Twitter">
+                    <img src="assets/google+.png" alt="Google Plus">
+                </div>
+            </div>
+        </div>
+    </footer>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">&#8593;</button>
+    <script src="script.js"></script>
+</body>
+</html>

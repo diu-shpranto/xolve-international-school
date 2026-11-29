@@ -3,6 +3,7 @@
 *{
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 /* variables  */
@@ -18,12 +19,12 @@
 /* share style  */
 body{
     font-family: "Quicksand", serif;
+    color: var(--black);
 }
 
 .container{
     max-width: 1160px;
     margin: 0 auto;
-   
 }
 
 a{
@@ -49,6 +50,9 @@ ul{
     border: none;
     color: var(--white);
     background-color: var(--black);
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
 }
 
 .main-section{
@@ -66,12 +70,22 @@ ul{
     color: var(--black);
 }
 
+.section-sub{
+    text-align: center;
+    font-weight: 500;
+    font-size: 18px;
+    color: #555555;
+    max-width: 720px;
+    margin: 16px auto 0;
+}
+
 /* navber style  */
 nav{
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 0;
+    position: relative;
 }
 
 nav > .logo{
@@ -80,9 +94,13 @@ nav > .logo{
     gap: 5px;
 }
 
-nav > .logo > .img{
-    width: 55px;
-    height: 55px;
+/* Logo: wide wordmark — size by height, never squash into a square.
+   Desktop ~56px tall, tablet ~48px, mobile ~42px; width follows the image ratio. */
+nav > .logo img{
+    height: 56px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
 }
 
 nav > .logo > h1{
@@ -98,10 +116,15 @@ nav > ul{
     gap: 32px;
 }
 
-nav > ul > a{
+nav > ul > li > a{
     font-weight: 700;
     font-size: 20px;
     line-height: 30px;
+}
+
+nav > ul > li > a.active{
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }
 
 nav .button{
@@ -115,8 +138,17 @@ nav .button{
     background-color: var(--orange);
 }
 
-#icon, hr{
+#menu-toggle, hr{
     display: none;
+}
+#menu-toggle{
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--black);
+    padding: 4px 8px;
 }
 /* banner style  */
 .banner{
@@ -153,29 +185,47 @@ nav .button{
     color: var(--black);
 }
 
-/* marquee style */
-.marq {
-    padding-top: 30px;
-    padding-bottom: 30px;
+/* scrolling strip (replaces deprecated <marquee>) */
+.marquee-strip{
+    padding: 30px 0;
     margin: 20px 0;
     font-weight: 600;
     font-size: 30px;
     color: var(--white);
     background: #0a0a0aa0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.marquee-track{
+    display: inline-block;
+    padding-left: 100%;
+    /* Slow scroll: was 22s (too fast on phones), now 55s so the text is readable */
+    animation: marquee-scroll 55s linear infinite;
+}
+.marquee-strip:hover .marquee-track{
+    animation-play-state: paused;
+}
+@keyframes marquee-scroll{
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-100%); }
 }
 /* curriculum style */
 .curriculum-container{
-    margin: 80px auto;
+    margin: 80px auto 24px;
     text-align: center;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
-
 }
 
 .curriculum-card{
     border-radius: 19px;
     box-shadow: 0px 0px 28.3px 0.94px rgba(0, 0, 0, 0.05);
+    scroll-margin-top: 20px;
+}
+.curriculum-card.active{
+    outline: 3px solid var(--orange);
+    outline-offset: 4px;
 }
 /* card background color and border  */
 .cd1{
@@ -193,13 +243,11 @@ nav .button{
 
 .curriculum-card .img-div{
     padding: 32px 0;
-
 }
 .curriculum-card .tittle{
     font-weight: 700;
     font-size: 24px;
     color: #202020;
-
 }
 .curriculum-card .disc{
     max-width: 285px;
@@ -212,7 +260,6 @@ nav .button{
 
 .curriculum-card .btn{
     padding-bottom: 54px;
-    
 }
 .curriculum-card .btn a{
     color: #64C8FF;
@@ -226,13 +273,13 @@ nav .button{
     color: #8700FF;
 }
 /* pagination button  */
-.pagination {
+.pagination{
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
 }
-.pagination button {
+.pagination button{
     background-color: #ff9800;
     border: none;
     padding: 15px;
@@ -247,13 +294,19 @@ nav .button{
     align-items: center;
     transition: background-color 0.3s;
 }
-
-.pagination button:hover {
+.pagination button:hover{
     background-color: #e68900;
 }
-
-.pagination button:focus {
-    outline: none;
+.pagination button:focus{
+    outline: 2px solid var(--black);
+    outline-offset: 2px;
+}
+.curriculum-status{
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+    color: #555555;
+    margin-top: 16px;
 }
 /* stories style  */
 .stories{
@@ -276,7 +329,6 @@ nav .button{
 
 #image{
     position: relative;
-
 }
 #card1 img{
     width: 100%;
@@ -325,14 +377,13 @@ nav .button{
 
 .card .image{
     position: relative;
-
 }
-.card  img{
+.card img{
     width: 100%;
     border-radius: 16px 16px 0 0;
 }
 
-.card-date {
+.card-date{
     font-weight: 500;
     font-size: 15px;
     padding: 11px 19px;
@@ -344,7 +395,7 @@ nav .button{
     left: 14%;
 }
 
-.card-tittle {
+.card-tittle{
     font-weight: 700;
     font-size: 15px;
     color: var(--black);
@@ -356,6 +407,217 @@ nav .button{
     margin-left: 50%;
     transform: translate(-50%);
 }
+
+/* inner pages */
+.page-hero{
+    padding: 60px 0 20px;
+    text-align: center;
+}
+.page-hero h1{
+    font-weight: 700;
+    font-size: 46px;
+}
+.page-hero p{
+    font-weight: 500;
+    font-size: 18px;
+    color: #555555;
+    max-width: 720px;
+    margin: 16px auto 0;
+}
+.page-body{
+    padding: 40px 0 60px;
+}
+.page-body h2{
+    font-weight: 700;
+    font-size: 28px;
+    margin: 32px 0 12px;
+}
+.page-body h2:first-child{
+    margin-top: 0;
+}
+.page-body p{
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #333333;
+    margin-bottom: 12px;
+}
+.page-body ul.bullets{
+    list-style-type: disc;
+    padding-left: 24px;
+    margin-bottom: 16px;
+}
+.page-body ul.bullets li{
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 6px;
+}
+.level-block{
+    border-radius: 19px;
+    padding: 32px;
+    margin-bottom: 24px;
+    background: var(--white);
+    box-shadow: 0px 0px 28.3px 0.94px rgba(0, 0, 0, 0.05);
+    scroll-margin-top: 20px;
+}
+.facility-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+}
+.facility-card{
+    border-radius: 19px;
+    padding: 28px;
+    background: var(--white);
+    box-shadow: 0px 0px 28.3px 0.94px rgba(0, 0, 0, 0.05);
+}
+.facility-card img{
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+.facility-card h3{
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+.facility-card p{
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444444;
+}
+.story-list{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+}
+.story-item{
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0px 0px 28.3px 0.94px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+.story-item img{
+    width: 100%;
+    display: block;
+}
+.story-item .story-body{
+    padding: 24px;
+}
+.story-item .story-date{
+    display: inline-block;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 48px;
+    color: var(--white);
+    background-color: #ac0feb;
+    margin-bottom: 14px;
+}
+.story-item h3{
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+.story-item p{
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555555;
+}
+.demo-note{
+    background: #FFF4DC;
+    border: 1px solid #F0AA00;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 24px 0;
+}
+.contact-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 32px;
+    align-items: start;
+}
+.contact-details p{
+    font-size: 18px;
+    line-height: 1.8;
+}
+/* forms */
+form{
+    background: var(--white);
+    border-radius: 19px;
+    padding: 32px;
+    box-shadow: 0px 0px 28.3px 0.94px rgba(0, 0, 0, 0.05);
+}
+form label{
+    display: block;
+    font-weight: 700;
+    font-size: 16px;
+    margin: 16px 0 6px;
+}
+form label:first-child{
+    margin-top: 0;
+}
+form input,
+form select,
+form textarea{
+    width: 100%;
+    font-family: "Quicksand", serif;
+    font-size: 16px;
+    padding: 12px 14px;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+    background: var(--white);
+}
+form input:focus,
+form select:focus,
+form textarea:focus{
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+}
+form .button{
+    margin-top: 24px;
+    background-color: var(--orange);
+}
+.form-error{
+    color: #c00;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 12px;
+}
+.form-success{
+    background: #DEF5FF;
+    border: 1px solid var(--blue);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+/* back to top */
+.back-to-top{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    z-index: 50;
+}
+.back-to-top.show{
+    display: block;
+}
 /* footer style */
 footer{
     background-color: var(--black);
@@ -365,7 +627,12 @@ footer{
 footer .container{
     justify-content: space-between;
 }
-
+footer .div1 img{
+    height: 64px;
+    width: auto;
+    max-width: 230px;
+    object-fit: contain;
+}
 footer .div1 h1{
     font-weight: 700;
     font-size: 42px;
@@ -377,7 +644,12 @@ footer .div1 .disc{
     max-width: 400px;
     margin-top: 35px;
 }
-
+footer .div1 .copyright{
+    font-weight: 400;
+    font-size: 16px;
+    margin-top: 35px;
+    color: var(--white);
+}
 footer .div2 h3{
     font-weight: 700;
     font-size: 24px;
@@ -389,21 +661,17 @@ footer .div2 ul a{
     font-size: 20px;
     margin-bottom: 20px;
     color: var(--white);
-
 }
-
 footer .div3 h2{
     font-weight: 700;
     font-size: 26px;
     margin-bottom: 32px;
 }
-
 footer .div3 .flax{
     gap: 10px;
 }
-}
 /* mobile responsive  */
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 576px){
     .container{
         margin: 0 16px;
     }
@@ -411,253 +679,251 @@ footer .div3 .flax{
         flex-direction: column;
         gap: 32px;
     }
-    .button {
+    .button{
         font-size: 15px;
     }
-    
-    .display{
-        display: block;
-    }
-    
-    #icon{
+    #menu-toggle{
         display: block;
         font-size: 30px;
     }
-    .menu-icon {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        cursor: pointer;
-      }
-      
-      .menu-icon div {
-        width: 25px;
-        height: 3px;
-        background-color: #000;
-      }
-    nav > .logo > h1, nav > ul, nav .button, .angle-btn, #card1{
+    nav > .logo > h1, nav .button{
         display: none;
     }
-
+    nav > ul{
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 8px 16px 16px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        z-index: 100;
+    }
+    nav.menu-open > ul{
+        display: flex;
+    }
+    nav.menu-open > ul > li{
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid #eeeeee;
+    }
     nav{
         padding: 12px 0;
     }
-    
-    nav > .logo > .img{
-        width: 46px;
-        height: 46px;
+    nav > .logo img{
+        height: 42px;
+        width: auto;
+        max-width: 150px;
     }
-    
+    .marquee-strip{
+        font-size: 20px;
+        padding: 16px 0;
+    }
     hr{
         display: block;
         border-bottom: 0.5px solid var(--orange);
     }
-
     .banner{
         flex-direction: column-reverse;
-        gap: 20px;        
+        gap: 20px;
     }
-
     .right-banner{
         margin-top: 20px;
         max-width: calc(100% - 16px);
     }
-
     .right-banner img{
         width: 100%;
     }
-
     .left-banner{
         max-width: calc(100% - 16px);
         gap: 18px;
         text-align: center;
     }
-
     .banner-tittle{
         max-width: 335px;
         font-size: 32px;
         margin: 0 auto;
     }
-
     .banner-disc{
         font-weight: 500;
         font-size: 14px;
     }
-    .left-banner button{
+    .left-banner .button{
         font-size: 16px;
         padding: 6px 24px;
     }
-
-    .main-section {
+    .main-section{
         padding: 20px 0;
     }
-
-    .section-tittle {
+    .section-tittle{
         font-size: 26px;
     }
-
-    .curriculum-container{
-        margin: 40px auto;
-        grid-template-columns: repeat(1,1fr);
+    .page-hero h1{
+        font-size: 30px;
     }
-    .curriculum-card .disc {
+    .curriculum-container{
+        margin: 40px auto 16px;
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .curriculum-card .disc{
         margin: 0 auto;
     }
-
-    .card-container {
+    .card-container{
         margin: 40px 0;
+        flex-direction: column;
     }
-    
+    #card1{
+        max-width: 100%;
+    }
     .card2{
         gap: 11px;
     }
-
-    .card-date {
+    .card-date{
         font-size: 9px;
         padding: 6px 11px;
         border-radius: 28px;
         bottom: -3%;
         left: 10%;
     }
-    .card-tittle {
+    .card-tittle{
         font-size: 10px;
         padding: 25px 20px 33px 23px;
     }
-    footer .div1 h1 {
+    .facility-grid{
+        grid-template-columns: 1fr;
+    }
+    .story-list{
+        grid-template-columns: 1fr;
+    }
+    .contact-grid{
+        grid-template-columns: 1fr;
+    }
+    form{
+        padding: 20px;
+    }
+    footer .div1 h1{
         font-size: 36px;
     }
-    footer .div1 .disc {
+    footer .div1 .disc{
         font-size: 16px;
     }
-
-    footer .div2 h3 {
-    font-size: 24px;
-    margin-bottom: 26px;
+    footer .div2 h3{
+        font-size: 24px;
+        margin-bottom: 26px;
     }
-    footer .div2 ul a {
-    font-size: 17px;
-    margin-bottom: 16px;
+    footer .div2 ul a{
+        font-size: 17px;
+        margin-bottom: 16px;
     }
-    footer .div3 h2 {
-    font-size: 22px;
-    margin-bottom: 28px;
+    footer .div3 h2{
+        font-size: 22px;
+        margin-bottom: 28px;
     }
-
 }
 
 /* Large responsive */
-@media screen and (min-width: 768px) and (max-width: 992px) {
-
+@media screen and (min-width: 768px) and (max-width: 992px){
     .container{
         margin: 0 30px;
     }
-    
     nav{
         padding: 12px 0;
     }
-    
-    nav > .logo > .img{
-        width: 46px;
-        height: 46px;
+    nav > .logo img{
+        height: 48px;
+        width: auto;
+        max-width: 170px;
     }
-    
     hr{
         display: block;
         border-bottom: 0.5px solid var(--orange);
     }
-
     .right-banner{
         margin-top: 20px;
         max-width: calc(100% - 16px);
     }
-
     .right-banner img{
         width: 100%;
     }
-
     .left-banner{
         max-width: calc(100% - 16px);
         gap: 18px;
         text-align: center;
     }
-
     .banner-tittle{
         max-width: 335px;
         font-size: 32px;
         margin: 0 auto;
     }
-
     .banner-disc{
         font-weight: 500;
         font-size: 14px;
     }
-    .left-banner button{
+    .left-banner .button{
         font-size: 16px;
         padding: 6px 24px;
     }
-
-    .main-section {
+    .main-section{
         padding: 20px 0;
     }
-    
-
     .card-container{
         align-items: center;
     }
-
-    #card1 {
+    #card1{
         max-width: 50%;
         margin: 0 auto;
     }
-    #card1-date {
+    #card1-date{
         font-size: 12px;
         padding: 13px 19px;
         left: 8%;
     }
-    .card1-text {
+    .card1-text{
         padding: 45px 38px 42px;
     }
-    .card1-tittle {
+    .card1-tittle{
         font-size: 20px;
         padding-bottom: 25px;
     }
-
-    
-    .card-date {
+    .card-date{
         font-size: 11px;
         padding: 6px 11px;
         border-radius: 28px;
         bottom: -3%;
     }
-    .card-tittle {
+    .card-tittle{
         font-size: 12px;
     }
-
-
-    footer .div1 h1 {
+    .facility-grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    footer .div1 h1{
         font-size: 36px;
     }
-    footer .div1 .disc {
+    footer .div1 .disc{
         font-size: 18px;
     }
-    footer .div2 h3 {
-    font-size: 24px;
-    margin-bottom: 26px;
+    footer .div2 h3{
+        font-size: 24px;
+        margin-bottom: 26px;
     }
-    footer .div2 ul a {
-    font-size: 17px;
-    margin-bottom: 16px;
+    footer .div2 ul a{
+        font-size: 17px;
+        margin-bottom: 16px;
     }
-    footer .div3 h2 {
-    font-size: 22px;
-    margin-bottom: 28px;
+    footer .div3 h2{
+        font-size: 22px;
+        margin-bottom: 28px;
     }
-
 }
 
 /* Extra large responsive */
-@media screen and (min-width: 992px) and (max-width: 1160px) {
+@media screen and (min-width: 992px) and (max-width: 1160px){
     .container{
-        margin: 0 30px;
-    }
+        margin: 0 30px;
+    }
 }

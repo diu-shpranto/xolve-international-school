@@ -3,150 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xolve International School</title>
+    <meta name="description" content="Xolve International School — a demo co-educational school website. Standard curriculum for Kinder, Elementary and Middle levels, school stories, facilities and admission.">
+    <title>Xolve International School — Home</title>
+    <link rel="icon" href="assets/logo.png">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
         <nav class="container">
             <div class="logo">
-                <img src="assets/desktop-logo.png" alt="">
+                <a href="index.html"><img src="assets/logo.png" alt="Xolve International School logo"></a>
             </div>
-
             <ul>
-                <a href="#" style="color: var(--orange);">Home</a>
-                <a href="#" style="color: var(--blue);">About</a>
-                <a href="#" style="color: var(--blue1);">Facilities</a>
-                <a href="#" style="color: var(--blue2);">Admission</a>
+                <li><a href="index.html" class="active" style="color: var(--orange);">Home</a></li>
+                <li><a href="about.html" style="color: var(--blue);">About</a></li>
+                <li><a href="facilities.html" style="color: var(--blue1);">Facilities</a></li>
+                <li><a href="admission.html" style="color: var(--blue2);">Admission</a></li>
+                <li><a href="stories.html" style="color: var(--blue);">Stories</a></li>
             </ul>
-
             <div>
-                <a href="#"><button class="button">Contact</button></a>
+                <a href="contact.html" class="button">Contact</a>
             </div>
-
-            <div id="icon"><i class="fa-solid fa-bars"></i></div>
+            <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
         </nav>
         <hr>
         <div class="banner container">
             <div class="left-banner">
-                <h1 class="banner-tittle"><span>Empowering</span> students from small age <span>towards vision</span>
-                </h1>
-                <p class="banner-disc">With the courage, Confidence, Creativity and Compassion to make their Unique
-                    Contribution in a Diverse and Dynamic World.</p>
-                <a href="#"><button class="button">Apply Now</button></a>
+                <h1 class="banner-tittle"><span>Empowering</span> students from small age <span>towards vision</span></h1>
+                <p class="banner-disc">With the courage, Confidence, Creativity and Compassion to make their Unique Contribution in a Diverse and Dynamic World.</p>
+                <a href="admission.html" class="button">Apply Now</a>
             </div>
             <div class="right-banner">
-                <img src="assets/hero-kids.png" alt="hero-kids">
+                <img src="assets/hero-kids.png" alt="Children at Xolve International School">
             </div>
         </div>
-        <!-- marquee use -->
-        <marquee class="marq" direction="left" loop="">
-            Xolve International School is a co-educational school that offers a curriculum that is a blend of the best international and local educational practices.
-        </marquee>
+        <div class="marquee-strip" aria-hidden="true"><span class="marquee-track">Xolve International School is a co-educational school that offers a curriculum that is a blend of the best international and local educational practices.&nbsp;&nbsp;&nbsp;Xolve International School is a co-educational school that offers a curriculum that is a blend of the best international and local educational practices.</span></div>
     </header>
     <main>
         <section class="curriculum main-section">
             <div class="container">
                 <h1 class="section-tittle">Standard Curriculum</h1>
-
                 <div class="curriculum-container">
-
                     <div class="curriculum-card cd1">
                         <div class="img-div">
-                            <img src="assets/kinder.png" alt="">
+                            <img src="assets/kinder.png" alt="Kinder level illustration">
                         </div>
-                        <h1 class="tittle">Kinder (3-6) Years</h1>
+                        <h2 class="tittle">Kinder (3-6) Years</h2>
                         <p class="disc">For ages 3-6: focus on letters, numbers, basic math, creativity, social skills, and outdoor play.</p>
-                        <div class="btn"><a href="#">Read More</a></div>
+                        <div class="btn"><a href="about.html#kinder">Read More</a></div>
                     </div>
-
                     <div class="curriculum-card cd2">
                         <div class="img-div">
-                            <img src="assets/elementary.png" alt="">
+                            <img src="assets/elementary.png" alt="Elementary level illustration">
                         </div>
-                        <h1 class="tittle">Elementary School</h1>
+                        <h2 class="tittle">Elementary School</h2>
                         <p class="disc">Focus on reading, writing, math, science, social studies, creativity, and physical fitness.</p>
-                        <div class="btn"><a href="#">Read More</a></div>
+                        <div class="btn"><a href="about.html#elementary">Read More</a></div>
                     </div>
-
                     <div class="curriculum-card cd3">
                         <div class="img-div">
-                            <img src="assets/middle.png" alt="">
+                            <img src="assets/middle.png" alt="Middle level illustration">
                         </div>
-                        <h1 class="tittle">Middle (10-16) Years</h1>
-                        <p class="disc">For ages 10-16: focus on math, science, language arts, social studies, electives, and personal development.
-                        </p>
-                        <div class="btn"><a href="#">Read More</a></div>
+                        <h2 class="tittle">Middle (10-16) Years</h2>
+                        <p class="disc">For ages 10-16: focus on math, science, language arts, social studies, electives, and personal development.</p>
+                        <div class="btn"><a href="about.html#middle">Read More</a></div>
                     </div>
                 </div>
             </div>
             <div class="pagination">
-                <button>&#10094;</button> <!-- Left arrow (←) -->
-                <button>&#10095;</button> <!-- Right arrow (→) -->
+                <button id="curriculum-prev" type="button" aria-label="Previous curriculum card">&#10094;</button>
+                <button id="curriculum-next" type="button" aria-label="Next curriculum card">&#10095;</button>
             </div>
+            <p class="curriculum-status" id="curriculum-status" aria-live="polite"></p>
         </section>
         <section class="stories main-section">
             <div class="container">
                 <h1 class="section-tittle">Our Stories</h1>
                 <div class="card-container">
-                    <div id="card1">
+                    <article id="card1">
                         <div id="image">
-                            <img src="assets/story-1.png" alt="story pic">
+                            <img src="assets/story-1.png" alt="Toddlers colouring in a classroom">
                             <div id="card1-date">January 16, 2025</div>
                         </div>
                         <div class="card1-text">
                             <h2 class="card1-tittle">A fun toddler coloring training on classroom</h2>
-                            <p class="card1-disc">Beautiful branding for changes by Never Now in Australia. changes is a
-                                platform for open discussion in an inclusive and collaborative environment, providing
-                                the...</p>
+                            <p class="card1-disc">Our Kinder children spent the morning learning colours by colouring together in class. Teachers guided each child to name the colours, share crayons, and show their finished pictures to the class.</p>
                         </div>
-                    </div>
+                    </article>
                     <div class="card2">
                         <div class="card">
                             <div class="image">
-                                <img src="assets/story-2.png" alt="image">
+                                <img src="assets/story-2.png" alt="A family visiting the school">
                                 <div class="card-date">January 17, 2025</div>
                             </div>
-                            <h2 class="card-tittle">Find out if a school fits the family’s needs</h2>
-                        </div>
-                        <div class="card display">
-                            <div class="image">
-                                <img src="assets/story-3.png" alt="image">
-                                <div class="card-date" style="background-color: #5D58F0;">January 17, 2025</div>
-                            </div>
-                            <h2 class="card-tittle">Summer math & literacy centres for kids</h2>
-                        </div>
-                        <div class="card display">
-                            <div class="image">
-                                <img src="assets/story-3.png" alt="image">
-                                <div class="card-date" style="background-color: #5D58F0;">January 17, 2025</div>
-                            </div>
-                            <h2 class="card-tittle">Summer math & literacy centres for kids</h2>
+                            <h2 class="card-tittle">Find out if a school fits the family&#8217;s needs</h2>
                         </div>
                         <div class="card">
                             <div class="image">
-                                <img src="assets/story-3.png" alt="image">
-                                <div class="card-date" style="background-color: #5D58F0;">January 19, 2025</div>
+                                <img src="assets/story-3.png" alt="Children at a summer learning centre">
+                                <div class="card-date" style="background-color: #5D58F0;">January 17, 2025</div>
                             </div>
-                            <h2 class="card-tittle">Summer math & literacy centres for kids</h2>
+                            <h2 class="card-tittle">Summer math &amp; literacy centres for kids</h2>
                         </div>
                         <div class="card">
                             <div class="image">
-                                <img src="assets/story-4.png" alt="image">
+                                <img src="assets/story-4.png" alt="A tutor in a classroom">
                                 <div class="card-date" style="background-color: #5D58F0;">January 18, 2025</div>
                             </div>
                             <h2 class="card-tittle">Classroom management techniques for new tutors</h2>
                         </div>
                         <div class="card">
                             <div class="image">
-                                <img src="assets/story-5.png" alt="image">
+                                <img src="assets/story-5.png" alt="Children listening to rhymes">
                                 <div class="card-date">January 20, 2025</div>
                             </div>
                             <h2 class="card-tittle">Conversation rhymes improve kids listening</h2>
                         </div>
+                        <div class="card">
+                            <div class="image">
+                                <img src="assets/kinder.png" alt="Kinder children learning outdoors">
+                                <div class="card-date" style="background-color: #5D58F0;">January 21, 2025</div>
+                            </div>
+                            <h2 class="card-tittle">Kinder children learn letters through outdoor play</h2>
+                        </div>
                     </div>
                 </div>
-                <div class="btn"><button class="button">View All</button></div>
+                <div class="btn"><a href="stories.html" class="button">View All</a></div>
             </div>
         </section>
     </main>
@@ -154,32 +136,34 @@
         <div class="container flax">
             <div class="div1">
                 <div class="flax">
-                    <img src="assets/desktop-logo1.png" alt="logo">
+                    <img src="assets/logo-white.png" alt="Xolve International School logo">
                 </div>
-                <p class="disc"> Address: 123 Main Street, Dhaka, Bangladesh <br> Telephone: +880-123-456-789 <br>Email: info@xolveinternationalschool.com
-                    
-                  <br>
-                  <br>  <h4>© 2025 Xolve International School. All rights reserved.</h4>
+                <p class="disc">Address: 123 Main Street, Dhaka, Bangladesh<br>Telephone: +880-123-456-789<br>Email: info@xolveinternationalschool.com</p>
+                <p class="copyright">&copy; 2025 Xolve International School. All rights reserved.</p>
             </div>
             <div class="div2">
                 <h3>About School</h3>
                 <ul>
-                    <a href="#">Home</a>
-                    <a href="#">About</a>
-                    <a href="#">Facilities</a>
-                    <a href="#">Admission</a>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="facilities.html">Facilities</a></li>
+                    <li><a href="admission.html">Admission</a></li>
+                    <li><a href="stories.html">Stories</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
             <div class="div3">
                 <h2>Keep In Touch</h2>
                 <div class="flax">
-                    <img src="assets/fb.png" alt="facebook">
-                    <img src="assets/dribble.png" alt="dribble">
-                    <img src="assets/twitter.png" alt="twitter">
-                    <img src="assets/google+.png" alt="google+">
+                    <img src="assets/fb.png" alt="Facebook">
+                    <img src="assets/dribble.png" alt="Dribbble">
+                    <img src="assets/twitter.png" alt="Twitter">
+                    <img src="assets/google+.png" alt="Google Plus">
                 </div>
             </div>
         </div>
     </footer>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">&#8593;</button>
+    <script src="script.js"></script>
 </body>
 </html>
